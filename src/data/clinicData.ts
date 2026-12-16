@@ -371,28 +371,15 @@ export const MEDICAL_TEAM: Doctor[] = [
   {
     id: 'dr-santiago-alcorta',
     name: 'Dr. Santiago Alcorta',
-    role: 'Codirector · Medicina Regenerativa & Tricología',
+    role: 'Codirector Médico · Medicina Regenerativa, Tricología & Láser',
     license: 'M.N. 138.512 · M.P. 219.044',
-    specialty: 'Salud capilar, armonización y bioestimulación',
-    bio: 'Médico cirujano especialista en Tricología Médica y Estética Facial. Lidera la unidad de diagnóstico capilar digital y los protocolos de armonización anatómica de mínima intervención.',
+    specialty: 'Salud capilar, armonización y plataformas láser médicas',
+    bio: 'Médico cirujano especialista en Tricología Médica, Estética Facial y Aparatología Avanzada. Lidera la unidad de diagnóstico capilar digital y los protocolos de armonización anatómica y remodelación no invasiva.',
     credentials: [
       'Máster en Tricología e Injerto Capilar — Madrid',
-      'Docente invitado en congresos de estética médica',
+      'Certificación Internacional en Plataformas Láser Médicas',
     ],
     image: '/images/doctor-2.jpg',
-  },
-  {
-    id: 'dra-camila-etcheverry',
-    name: 'Dra. Camila Etcheverry',
-    role: 'Coordinadora de Aparatología & Estética Corporal',
-    license: 'M.N. 156.204 · M.P. 241.785',
-    specialty: 'Láser médico, remodelación corporal y calidad de piel',
-    bio: 'Especialista en láser médico-estético y terapias combinadas no invasivas. Diseña programas integrales para remodelación corporal, recuperación postparto y renovación dérmica avanzada.',
-    credentials: [
-      'Certificación Internacional en Plataformas Láser Médicas',
-      'Especialista en Medicina Estética Integral (AMA)',
-    ],
-    image: '/images/doctor-3.jpg',
   },
 ];
 
@@ -490,7 +477,7 @@ export const ARTICLES: Article[] = [
     category: 'Cuidado de la Piel',
     readTime: '3 min de lectura',
     date: 'Octubre 2026',
-    author: 'Dra. Camila Etcheverry',
+    author: 'Dra. Valeria Mendizábal',
     image: '/images/treatment-spa.jpg',
     excerpt:
       'La radiación UV, el viento y la calefacción modifican el equilibrio de la barrera cutánea. Claves médicas para acompañar a tu piel durante todo el año.',
