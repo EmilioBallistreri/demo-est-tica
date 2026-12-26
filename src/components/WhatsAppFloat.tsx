@@ -1,24 +1,24 @@
 import React from 'react';
 import { MessageCircle } from 'lucide-react';
-import { CLINIC_INFO } from '../data/clinicData';
+import { buildWhatsAppUrl, cliente } from '../config/applyClientConfig';
 
-export const WhatsAppFloat: React.FC = () => {
-  const href = `https://wa.me/${CLINIC_INFO.whatsappGlobal}?text=${encodeURIComponent(
-    'Hola, quiero consultar por turnos y tratamientos en ELÉA Medicina Estética.'
-  )}`;
+interface WhatsAppFloatProps {
+  hidden?: boolean;
+}
+
+export const WhatsAppFloat: React.FC<WhatsAppFloatProps> = ({ hidden = false }) => {
+  if (hidden) return null;
 
   return (
     <a
-      href={href}
+      href={buildWhatsAppUrl()}
       target="_blank"
       rel="noreferrer"
-      aria-label="Consultar por WhatsApp"
-      className="group fixed right-5 bottom-5 z-40 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-[#2B3D32] px-4 py-3 text-[#FAF8F5] shadow-[0_12px_30px_-8px_rgba(30,27,24,0.45)] transition-all hover:-translate-y-0.5 hover:bg-[#1E1B18] sm:right-7 sm:bottom-7 sm:px-5"
+      aria-label={`Escribir por WhatsApp a ${cliente.marca.nombre}`}
+      className="fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 rounded-full bg-[var(--color-whatsapp)] px-4 py-3 text-white shadow-[0_12px_28px_-6px_rgba(0,0,0,0.38)] transition-transform hover:scale-[1.03] hover:bg-[var(--color-whatsapp-hover)] sm:right-6 sm:bottom-6 sm:px-5"
     >
-      <MessageCircle className="h-5 w-5 text-[#C6AD8F]" />
-      <span className="hidden text-xs font-medium tracking-[0.12em] uppercase sm:inline">
-        Turnos WhatsApp
-      </span>
+      <MessageCircle className="h-5 w-5 shrink-0" />
+      <span className="text-xs font-semibold tracking-wide sm:text-sm">WhatsApp</span>
     </a>
   );
 };

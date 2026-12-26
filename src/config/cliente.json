@@ -1,0 +1,237 @@
+{
+  "marca": {
+    "nombre": "ELÉA",
+    "subtitulo": "Medicina Estética",
+    "rubro": "Centro de Medicina Estética",
+    "zona": "Palermo, CABA",
+    "ciudad": "Ciudad Autónoma de Buenos Aires",
+    "logoUrl": "",
+    "descripcionCorta": "Tratamientos faciales, corporales y láser médico bajo supervisión profesional en Palermo."
+  },
+  "paleta": {
+    "fondo": "#FAF8F5",
+    "superficie": "#F2EDE6",
+    "tarjeta": "#FFFFFF",
+    "borde": "#E3DBD0",
+    "primario": "#1E1B18",
+    "acento": "#9E7F5B",
+    "acentoHover": "#7D6243",
+    "texto": "#1E1B18",
+    "textoSecundario": "#5A524A",
+    "whatsapp": "#1F5E3B",
+    "whatsappHover": "#17492D"
+  },
+  "contacto": {
+    "whatsappNumero": "5491140008200",
+    "whatsappDisplay": "+54 9 11 4000-8200",
+    "mensajeBaseWhatsapp": "Hola ELÉA, quiero pedir un turno para evaluación en la sede de Palermo.",
+    "telefono": "(011) 4802-6410",
+    "email": "turnos@eleamedicinaestetica.com.ar",
+    "instagramHandle": "@elea.medicinaestetica",
+    "instagramUrl": "https://instagram.com/elea.medicinaestetica",
+    "turneroUrl": "",
+    "googleMapsUrl": "https://maps.google.com/?q=Av.+Cervi%C3%B1o+3840,+Palermo,+Buenos+Aires",
+    "googleMapsEmbedUrl": "https://www.google.com/maps?q=Av.%20Cervi%C3%B1o%203840,%20Palermo,%20Buenos%20Aires&output=embed",
+    "googleReviewsUrl": "https://www.google.com/maps/search/?api=1&query=EL%C3%89A+Medicina+Est%C3%A9tica+Palermo",
+    "googleWriteReviewUrl": "https://www.google.com/maps/search/?api=1&query=EL%C3%89A+Medicina+Est%C3%A9tica+Palermo"
+  },
+  "seo": {
+    "title": "ELÉA | Centro de Medicina Estética en Palermo, CABA",
+    "description": "Centro de medicina estética en Palermo, CABA. Tratamientos faciales, bioestimuladores, estética corporal, salud capilar y depilación láser médica. Pedí tu turno por WhatsApp.",
+    "url": "https://eleamedicinaestetica.com.ar",
+    "ogImage": "/images/hero-beauty.jpg",
+    "schemaType": "BeautySalon",
+    "priceRange": "$$$",
+    "direccionPostal": {
+      "streetAddress": "Av. Cerviño 3840, Piso 4",
+      "addressLocality": "Palermo, Ciudad Autónoma de Buenos Aires",
+      "addressRegion": "CABA",
+      "postalCode": "C1425",
+      "addressCountry": "AR"
+    }
+  },
+  "hero": {
+    "kicker": "Medicina Estética · Palermo, CABA",
+    "h1": "Centro de Medicina Estética en Palermo, CABA",
+    "bajada": "Protocolos faciales, corporales y láser médico con resultados naturales, bajo supervisión de médicas matriculadas.",
+    "ctaPrincipal": "Pedí tu turno por WhatsApp",
+    "ctaSecundario": "Ver servicios",
+    "imagenPrincipal": "/images/hero-beauty.jpg",
+    "imagenAlt": "Atención de medicina estética facial con resultados naturales en Palermo, CABA",
+    "datosConfianza": [
+      {
+        "etiqueta": "Experiencia",
+        "valor": "+10 años",
+        "detalle": "de trayectoria clínica"
+      },
+      {
+        "etiqueta": "Equipo",
+        "valor": "100% Médico",
+        "detalle": "Profesionales matriculados"
+      },
+      {
+        "etiqueta": "Horarios",
+        "valor": "Lun a Sáb",
+        "detalle": "9:00 a 20:00 hs"
+      }
+    ],
+    "formulario": {
+      "titulo": "Pedí tu turno",
+      "subtitulo": "Te respondemos por WhatsApp en minutos para confirmar disponibilidad.",
+      "boton": "Confirmar por WhatsApp",
+      "franjasHorarias": [
+        "Mañana (9:00 a 13:00 hs)",
+        "Mediodía (13:00 a 16:00 hs)",
+        "Tarde (16:00 a 20:00 hs)",
+        "Sábados por la mañana"
+      ]
+    }
+  },
+  "resenas": {
+    "titulo": "Lo que dicen nuestras pacientes en Google",
+    "calificacion": "4.9",
+    "cantidad": 184,
+    "ctaVerTodas": "Ver todas en Google",
+    "ctaDejarResena": "¿Ya viniste? Contanos cómo te fue",
+    "items": [
+      {
+        "id": "r1",
+        "autor": "María Florencia G.",
+        "hace": "Hace 2 semanas",
+        "servicio": "Bioestimuladores de colágeno",
+        "rating": 5,
+        "texto": "Excelente atención médica y mucha seriedad. Me explicaron cada paso sin prometer exageraciones y el resultado quedó súper natural."
+      },
+      {
+        "id": "r2",
+        "autor": "Carolina M.",
+        "hace": "Hace 1 mes",
+        "servicio": "Bio Lifting Periocular",
+        "rating": 5,
+        "texto": "Consultorios impecables, puntuales y muy cálidos. Se nota el respaldo profesional desde la primera evaluación."
+      },
+      {
+        "id": "r3",
+        "autor": "Martín R.",
+        "hace": "Hace 1 mes",
+        "servicio": "Medicina Capilar",
+        "rating": 5,
+        "texto": "Arranqué con diagnóstico tricoscópico y a los pocos meses ya noté la diferencia en densidad. Muy recomendables en Palermo."
+      }
+    ]
+  },
+  "servicios": {
+    "kicker": "Nuestros Servicios",
+    "titulo": "Tratamientos más solicitados",
+    "subtitulo": "Protocolos médicos personalizados con equipamiento aprobado por ANMAT y retorno inmediato a tu rutina.",
+    "items": [
+      {
+        "id": "bioestimuladores",
+        "nombre": "Bioestimuladores de Colágeno",
+        "categoria": "Facial",
+        "duracion": "45 min",
+        "descripcion": "Activa tu propio colágeno para mejorar firmeza y calidad de piel sin cambiar tus facciones.",
+        "imagen": "/images/treatment-facial.jpg"
+      },
+      {
+        "id": "armonizacion-facial",
+        "nombre": "Armonización Facial Natural",
+        "categoria": "Facial",
+        "duracion": "50 min",
+        "descripcion": "Reposicionamiento sutil con ácido hialurónico premium respetando la expresión natural.",
+        "imagen": "/images/hero-beauty.jpg"
+      },
+      {
+        "id": "bio-lifting-ojeras",
+        "nombre": "Bio Lifting Periocular",
+        "categoria": "Facial",
+        "duracion": "40 min",
+        "descripcion": "Regeneración específica para ojeras, párpados y líneas finas con aspecto descansado.",
+        "imagen": "/images/treatment-spa.jpg"
+      },
+      {
+        "id": "remodelacion-corporal",
+        "nombre": "Remodelación Corporal No Invasiva",
+        "categoria": "Corporal",
+        "duracion": "60 min",
+        "descripcion": "Radiofrecuencia y aparatología médica para firmeza cutánea, contorno y celulitis sin cirugía.",
+        "imagen": "/images/treatment-body.jpg"
+      },
+      {
+        "id": "salud-capilar",
+        "nombre": "Mesoterapia y Salud Capilar",
+        "categoria": "Capilar",
+        "duracion": "40 min",
+        "descripcion": "Diagnóstico tricoscópico digital y bioestimulación folicular para frenar la caída del cabello.",
+        "imagen": "/images/treatment-capilar.jpg"
+      },
+      {
+        "id": "depilacion-laser",
+        "nombre": "Depilación Láser Médica Triláser",
+        "categoria": "Aparatología",
+        "duracion": "30 min",
+        "descripcion": "Láser médico refrigerado de tres longitudes de onda apto para todo tipo de piel durante todo el año.",
+        "imagen": "/images/treatment-body.jpg"
+      }
+    ]
+  },
+  "galeria": {
+    "kicker": "Espacio & Resultados",
+    "titulo": "Conocé nuestra clínica en Palermo",
+    "fotos": [
+      {
+        "src": "/images/clinic-interior.jpg",
+        "alt": "Recepción principal de ELÉA Medicina Estética en Palermo",
+        "etiqueta": "Recepción Palermo"
+      },
+      {
+        "src": "/images/clinic-branch-2.jpg",
+        "alt": "Consultorio médico privado para evaluación facial",
+        "etiqueta": "Consultorios privados"
+      },
+      {
+        "src": "/images/treatment-facial.jpg",
+        "alt": "Tratamiento de medicina facial personalizada",
+        "etiqueta": "Medicina facial"
+      },
+      {
+        "src": "/images/treatment-body.jpg",
+        "alt": "Sala de aparatología médica y estética corporal",
+        "etiqueta": "Aparatología certificada"
+      },
+      {
+        "src": "/images/doctor-1.jpg",
+        "alt": "Directora médica matriculada en ELÉA Medicina Estética",
+        "etiqueta": "Dirección médica"
+      }
+    ]
+  },
+  "ubicacion": {
+    "kicker": "Ubicación & Zonas",
+    "titulo": "Dónde estamos y horarios",
+    "direccion": "Av. Cerviño 3840, Piso 4 — Palermo Botánico, CABA",
+    "referencia": "A 2 cuadras del Jardín Botánico · Estacionamiento a 50 m",
+    "horarios": [
+      { "dias": "Lunes a Viernes", "horas": "9:00 a 20:00 hs" },
+      { "dias": "Sábados", "horas": "9:00 a 14:00 hs" },
+      { "dias": "Domingos y Feriados", "horas": "Cerrado" }
+    ],
+    "zonasAtencion": [
+      "Palermo",
+      "Recoleta",
+      "Belgrano",
+      "Las Cañitas",
+      "Colegiales",
+      "Vicente López"
+    ]
+  },
+  "cierre": {
+    "kicker": "Turnos con Evaluación Médica",
+    "titulo": "¿Lista para agendar tu primera consulta?",
+    "bajada": "Escribinos por WhatsApp y coordinamos el día y horario que mejor se adapte a tu agenda.",
+    "ctaTexto": "Pedí tu turno por WhatsApp"
+  },
+  "legal": {
+    "aviso": "Todos los procedimientos requieren evaluación médica previa. Resultados sujetos a cada paciente."
+  }
+}
