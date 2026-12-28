@@ -25,26 +25,67 @@ export function applyClientThemeAndSeo(): void {
   root.style.setProperty('--color-whatsapp', p.whatsapp);
   root.style.setProperty('--color-whatsapp-hover', p.whatsappHover);
 
-  document.title = cliente.seo.title;
+  applyRouteSeo({
+    title: cliente.seo.title,
+    description: cliente.seo.description,
+    path: '/',
+  });
+}
+
+export interface RouteSeoOptions {
+  title: string;
+  description: string;
+  path: string;
+  ogImage?: string;
+  extraSchema?: Record<string, unknown>[];
+}
+
+export function applyRouteSeo({
+  title,
+  description,
+  path,
+  ogImage,
+  extraSchema = [],
+}: RouteSeoOptions): void {
+  document.title = title;
+
+  const baseUrl = cliente.seo.url.replace(/\/$/, '');
+  const canonicalUrl = path === '/' ? `${baseUrl}/` : `${baseUrl}${path}`;
 
   const setMeta = (selector: string, content: string) => {
     const el = document.querySelector<HTMLMetaElement>(selector);
     if (el) el.content = content;
   };
 
-  setMeta('meta[name="description"]', cliente.seo.description);
-  setMeta('meta[property="og:title"]', cliente.seo.title);
-  setMeta('meta[property="og:description"]', cliente.seo.description);
-  setMeta('meta[property="og:image"]', cliente.seo.ogImage);
+  setMeta('meta[name="description"]', description);
+  setMeta('meta[property="og:title"]', title);
+  setMeta('meta[property="og:description"]', description);
+  setMeta('meta[property="og:image"]', ogImage || cliente.seo.ogImage);
+
+  let ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+  if (!ogUrl) {
+    ogUrl = document.createElement('meta');
+    ogUrl.setAttribute('property', 'og:url');
+    document.head.appendChild(ogUrl);
+  }
+  ogUrl.content = canonicalUrl;
+
+  let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (!canonical) {
+    canonical = document.createElement('link');
+    canonical.rel = 'canonical';
+    document.head.appendChild(canonical);
+  }
+  canonical.href = canonicalUrl;
 
   const schemaEl = document.getElementById('local-business-schema');
   if (schemaEl) {
-    const schemaData = {
-      '@context': 'https://schema.org',
+    const localBusiness = {
       '@type': cliente.seo.schemaType || 'LocalBusiness',
+      '@id': `${baseUrl}/#organization`,
       name: `${cliente.marca.nombre} — ${cliente.marca.subtitulo}`,
       description: cliente.seo.description,
-      url: cliente.seo.url,
+      url: baseUrl,
       telephone: cliente.contacto.whatsappDisplay,
       email: cliente.contacto.email,
       image: cliente.seo.ogImage,
@@ -53,7 +94,7 @@ export function applyClientThemeAndSeo(): void {
         '@type': 'PostalAddress',
         ...cliente.seo.direccionPostal,
       },
-      areaServed: cliente.ubicacion.zonasAtencion,
+      areaServed: cliente.zonas.items.map((z) => z.nombre),
       sameAs: [cliente.contacto.instagramUrl, cliente.contacto.googleMapsUrl].filter(Boolean),
       aggregateRating: {
         '@type': 'AggregateRating',
@@ -61,6 +102,11 @@ export function applyClientThemeAndSeo(): void {
         reviewCount: cliente.resenas.cantidad,
       },
     };
-    schemaEl.textContent = JSON.stringify(schemaData);
+
+    const graph = [localBusiness, ...extraSchema];
+    schemaEl.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': graph,
+    });
   }
 }

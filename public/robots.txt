@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eleamedicinaestetica.com.ar/sitemap.xml

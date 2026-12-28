@@ -24,7 +24,7 @@
   "contacto": {
     "whatsappNumero": "5491140008200",
     "whatsappDisplay": "+54 9 11 4000-8200",
-    "mensajeBaseWhatsapp": "Hola ELÉA, quiero pedir un turno para evaluación en la sede de Palermo.",
+    "mensajeBaseWhatsapp": "Hola ELÉA, quiero consultar por disponibilidad de turnos en la sede de Palermo.",
     "telefono": "(011) 4802-6410",
     "email": "turnos@eleamedicinaestetica.com.ar",
     "instagramHandle": "@elea.medicinaestetica",
@@ -35,9 +35,41 @@
     "googleReviewsUrl": "https://www.google.com/maps/search/?api=1&query=EL%C3%89A+Medicina+Est%C3%A9tica+Palermo",
     "googleWriteReviewUrl": "https://www.google.com/maps/search/?api=1&query=EL%C3%89A+Medicina+Est%C3%A9tica+Palermo"
   },
+  "agenda": {
+    "modo": "turnero",
+    "etiquetaNav": "Turnero",
+    "ctaBoton": "Sacar turno",
+    "titulo": "Turnero online en tiempo real",
+    "subtitulo": "Elegí el tratamiento, el día y el horario disponible. Recibís tu confirmación inmediata y recordatorio por WhatsApp.",
+    "tituloHero": "Sacá tu turno online",
+    "subtituloHero": "Elegí servicio, día y horario disponible en nuestra sede de Palermo.",
+    "diasHabiles": [1, 2, 3, 4, 5, 6],
+    "horariosSemana": ["09:30", "10:30", "11:30", "14:00", "15:30", "17:00", "18:30"],
+    "horariosSabado": ["09:30", "10:30", "11:30", "12:30"],
+    "requiereDireccion": false,
+    "politicaCancelacion": "Podés reprogramar o cancelar sin cargo hasta 12 horas antes de tu turno.",
+    "profesionales": [
+      {
+        "id": "dra-valeria-mendizabal",
+        "nombre": "Dra. Valeria Mendizábal",
+        "rol": "Directora Médica · Dermatología",
+        "matricula": "M.N. 142.890",
+        "especialidad": "Bioestimuladores, armonización y rejuvenecimiento facial",
+        "imagen": "/images/doctor-1.jpg"
+      },
+      {
+        "id": "dr-santiago-alcorta",
+        "nombre": "Dr. Santiago Alcorta",
+        "rol": "Codirector · Tricología & Láser",
+        "matricula": "M.N. 138.512",
+        "especialidad": "Salud capilar, aparatología corporal y láser médico",
+        "imagen": "/images/doctor-2.jpg"
+      }
+    ]
+  },
   "seo": {
     "title": "ELÉA | Centro de Medicina Estética en Palermo, CABA",
-    "description": "Centro de medicina estética en Palermo, CABA. Tratamientos faciales, bioestimuladores, estética corporal, salud capilar y depilación láser médica. Pedí tu turno por WhatsApp.",
+    "description": "Centro de medicina estética en Palermo, CABA. Tratamientos faciales, bioestimuladores, estética corporal, salud capilar y depilación láser médica. Sacá tu turno online.",
     "url": "https://eleamedicinaestetica.com.ar",
     "ogImage": "/images/hero-beauty.jpg",
     "schemaType": "BeautySalon",
@@ -54,7 +86,7 @@
     "kicker": "Medicina Estética · Palermo, CABA",
     "h1": "Centro de Medicina Estética en Palermo, CABA",
     "bajada": "Protocolos faciales, corporales y láser médico con resultados naturales, bajo supervisión de médicas matriculadas.",
-    "ctaPrincipal": "Pedí tu turno por WhatsApp",
+    "ctaPrincipal": "Consultar por WhatsApp",
     "ctaSecundario": "Ver servicios",
     "imagenPrincipal": "/images/hero-beauty.jpg",
     "imagenAlt": "Atención de medicina estética facial con resultados naturales en Palermo, CABA",
@@ -74,31 +106,33 @@
         "valor": "Lun a Sáb",
         "detalle": "9:00 a 20:00 hs"
       }
-    ],
-    "formulario": {
-      "titulo": "Pedí tu turno",
-      "subtitulo": "Te respondemos por WhatsApp en minutos para confirmar disponibilidad.",
-      "boton": "Confirmar por WhatsApp",
-      "franjasHorarias": [
-        "Mañana (9:00 a 13:00 hs)",
-        "Mediodía (13:00 a 16:00 hs)",
-        "Tarde (16:00 a 20:00 hs)",
-        "Sábados por la mañana"
-      ]
-    }
+    ]
   },
   "resenas": {
     "titulo": "Lo que dicen nuestras pacientes en Google",
     "calificacion": "4.9",
     "cantidad": 184,
     "ctaVerTodas": "Ver todas en Google",
-    "ctaDejarResena": "¿Ya viniste? Contanos cómo te fue",
+    "ctaDejarResena": "¿Ya viniste? Calificá tu experiencia",
+    "filtro": {
+      "habilitado": true,
+      "umbralGoogle": 4,
+      "tituloWidget": "¿Ya te atendiste en ELÉA? Contanos cómo te fue",
+      "subtituloWidget": "Seleccioná tu calificación de 1 a 5 estrellas. Tu opinión nos ayuda a seguir mejorando.",
+      "mensajePositivo": "¡Muchas gracias por tu valoración! Compartir tu experiencia en Google ayuda a que más personas nos conozcan.",
+      "ctaGoogle": "Publicar mi reseña en Google",
+      "mensajeNegativo": "Lamentamos que tu experiencia no haya sido excelente. Escribinos de forma privada para que la dirección médica pueda contactarte y resolverlo personalmente.",
+      "ctaInterno": "Enviar mensaje interno al equipo",
+      "mensajeConfirmacionInterna": "Recibimos tu comentario de forma privada. La dirección de ELÉA lo revisará hoy mismo para darte una respuesta.",
+      "webhookUrl": ""
+    },
     "items": [
       {
         "id": "r1",
         "autor": "María Florencia G.",
         "hace": "Hace 2 semanas",
-        "servicio": "Bioestimuladores de colágeno",
+        "servicio": "Bioestimuladores de Colágeno",
+        "zona": "Palermo",
         "rating": 5,
         "texto": "Excelente atención médica y mucha seriedad. Me explicaron cada paso sin prometer exageraciones y el resultado quedó súper natural."
       },
@@ -107,6 +141,7 @@
         "autor": "Carolina M.",
         "hace": "Hace 1 mes",
         "servicio": "Bio Lifting Periocular",
+        "zona": "Recoleta",
         "rating": 5,
         "texto": "Consultorios impecables, puntuales y muy cálidos. Se nota el respaldo profesional desde la primera evaluación."
       },
@@ -114,9 +149,19 @@
         "id": "r3",
         "autor": "Martín R.",
         "hace": "Hace 1 mes",
-        "servicio": "Medicina Capilar",
+        "servicio": "Mesoterapia y Salud Capilar",
+        "zona": "Belgrano",
         "rating": 5,
         "texto": "Arranqué con diagnóstico tricoscópico y a los pocos meses ya noté la diferencia en densidad. Muy recomendables en Palermo."
+      },
+      {
+        "id": "r4",
+        "autor": "Luciana P.",
+        "hace": "Hace 2 meses",
+        "servicio": "Depilación Láser Médica Triláser",
+        "zona": "Las Cañitas",
+        "rating": 5,
+        "texto": "El turnero es comodísimo, siempre me atienden a horario y el láser refrigerado no duele nada. Ya voy por mi cuarta sesión."
       }
     ]
   },
@@ -124,54 +169,315 @@
     "kicker": "Nuestros Servicios",
     "titulo": "Tratamientos más solicitados",
     "subtitulo": "Protocolos médicos personalizados con equipamiento aprobado por ANMAT y retorno inmediato a tu rutina.",
+    "tituloPagina": "Servicios de Medicina Estética en Palermo, CABA",
+    "subtituloPagina": "Cada tratamiento cuenta con evaluación médica previa, productos certificados y seguimiento personalizado.",
     "items": [
       {
         "id": "bioestimuladores",
+        "slug": "bioestimuladores-de-colageno",
         "nombre": "Bioestimuladores de Colágeno",
         "categoria": "Facial",
         "duracion": "45 min",
+        "sesiones": "2 a 3 sesiones anuales",
+        "recuperacion": "Retorno inmediato a la rutina",
         "descripcion": "Activa tu propio colágeno para mejorar firmeza y calidad de piel sin cambiar tus facciones.",
-        "imagen": "/images/treatment-facial.jpg"
+        "descripcionCompleta": "Protocolo médico regenerativo orientado a tratar la pérdida progresiva de firmeza y elasticidad en rostro, cuello y escote. Mediante la aplicación estratégica de bioestimuladores certificados (ácido poli-L-láctico e hidroxiapatita de calcio), inducimos la síntesis natural de colágeno tipo I y III con resultados armónicos y duraderos.",
+        "idealPara": "Pacientes a partir de los 30 años con primeros signos de flacidez, pérdida de luminosidad o afinamiento cutáneo.",
+        "beneficios": [
+          "Mejora sustancial de la densidad, tensión y luminosidad de la piel",
+          "Efecto tensor progresivo sin generar volúmenes artificiales",
+          "Resultados clínicos sostenidos entre 18 y 24 meses",
+          "Aplicación ambulatoria con anestesia tópica local"
+        ],
+        "imagen": "/images/treatment-facial.jpg",
+        "preguntas": [
+          {
+            "pregunta": "¿Cuándo se empiezan a notar los resultados de los bioestimuladores?",
+            "respuesta": "La estimulación de colágeno propio comienza a percibirse a partir de las 4 a 6 semanas y se consolida progresivamente durante los 3 meses posteriores."
+          },
+          {
+            "pregunta": "¿Cambia la expresión natural del rostro?",
+            "respuesta": "No. A diferencia de un relleno tradicional, los bioestimuladores mejoran la calidad y firmeza del tejido respetando por completo tus rasgos originales."
+          }
+        ]
       },
       {
         "id": "armonizacion-facial",
+        "slug": "armonizacion-facial-natural",
         "nombre": "Armonización Facial Natural",
         "categoria": "Facial",
         "duracion": "50 min",
+        "sesiones": "1 sesión + control a los 15 días",
+        "recuperacion": "Mínima (24 a 48 hs)",
         "descripcion": "Reposicionamiento sutil con ácido hialurónico premium respetando la expresión natural.",
-        "imagen": "/images/hero-beauty.jpg"
+        "descripcionCompleta": "Nuestra armonización facial conservadora parte de una evaluación tridimensional de tu anatomía. Utilizamos ácidos hialurónicos suizos de distintas reologías para restaurar puntos de sostén, suavizar surcos y equilibrar proporciones sin signos visibles de intervención.",
+        "idealPara": "Quienes desean recuperar frescura, definición de contornos y soporte facial manteniendo una apariencia completamente natural.",
+        "beneficios": [
+          "Planificación médica individual según proporciones faciales",
+          "Insumos originales con trazabilidad aprobados por ANMAT y FDA",
+          "Resultados inmediatos con control médico incluido a los 15 días",
+          "Técnica conservadora con microcánula para minimizar hematomas"
+        ],
+        "imagen": "/images/hero-beauty.jpg",
+        "preguntas": [
+          {
+            "pregunta": "¿Cuánto dura el ácido hialurónico en armonización facial?",
+            "respuesta": "Según la zona tratada y el metabolismo de cada paciente, la duración promedio oscila entre 10 y 18 meses."
+          },
+          {
+            "pregunta": "¿Se puede volver a trabajar el mismo día?",
+            "respuesta": "Sí, es un procedimiento ambulatorio. Puede presentarse una leve inflamación localizada durante las primeras 24 a 48 horas."
+          }
+        ]
       },
       {
         "id": "bio-lifting-ojeras",
+        "slug": "bio-lifting-periocular",
         "nombre": "Bio Lifting Periocular",
         "categoria": "Facial",
         "duracion": "40 min",
+        "sesiones": "3 sesiones (cada 21 días)",
+        "recuperacion": "Leve enrojecimiento por 24 hs",
         "descripcion": "Regeneración específica para ojeras, párpados y líneas finas con aspecto descansado.",
-        "imagen": "/images/treatment-spa.jpg"
+        "descripcionCompleta": "La piel del contorno ocular es hasta cinco veces más delgada que el resto del rostro y requiere un abordaje regenerativo específico. Combinamos polinucleótidos, aminoácidos y ácido hialurónico no reticulado para mejorar la microcirculación, atenuar el aspecto cansado y redensificar la zona sin sobrecargarla.",
+        "idealPara": "Pacientes que buscan refrescar la mirada, atenuar ojeras oscuras y suavizar líneas finas sin rellenos densos.",
+        "beneficios": [
+          "Atenúa ojeras vasculares, pigmentación leve y líneas finas",
+          "Hidrata y engrosa la dermis del párpado inferior y superior",
+          "Preserva totalmente la expresividad natural de la mirada",
+          "Protocolo seguro diseñado por médicas dermatólogas"
+        ],
+        "imagen": "/images/treatment-spa.jpg",
+        "preguntas": [
+          {
+            "pregunta": "¿Sirve para todo tipo de ojeras?",
+            "respuesta": "En la evaluación inicial identificamos si la ojera es por hundimiento, pigmentación o falta de densidad cutánea para elegir el activo más efectivo."
+          },
+          {
+            "pregunta": "¿Cuántas sesiones se recomiendan?",
+            "respuesta": "El protocolo estándar consta de 3 sesiones espaciadas cada 21 días, con mantenimiento semestral según evaluación."
+          }
+        ]
       },
       {
         "id": "remodelacion-corporal",
+        "slug": "remodelacion-corporal-no-invasiva",
         "nombre": "Remodelación Corporal No Invasiva",
         "categoria": "Corporal",
         "duracion": "60 min",
+        "sesiones": "6 a 8 sesiones semanales",
+        "recuperacion": "Sin reposo",
         "descripcion": "Radiofrecuencia y aparatología médica para firmeza cutánea, contorno y celulitis sin cirugía.",
-        "imagen": "/images/treatment-body.jpg"
+        "descripcionCompleta": "Diseñamos planes corporales integrales adaptados a cada biotipo. Combinamos radiofrecuencia multipolar médica, estimulación electromagnética profunda y drenaje linfático clínico para tratar abdomen, flancos, glúteos, brazos y cara interna de muslos.",
+        "idealPara": "Hombres y mujeres que buscan mejorar la firmeza cutánea, tratar celulitis y redefinir el contorno corporal sin pasar por quirófano.",
+        "beneficios": [
+          "Compactación dérmica y reducción de adiposidad localizada",
+          "Mejora visible en textura cutánea y celulitis",
+          "Seguimiento objetivo con mediciones y registro clínico",
+          "Sesiones confortables con retorno inmediato a la actividad física"
+        ],
+        "imagen": "/images/treatment-body.jpg",
+        "preguntas": [
+          {
+            "pregunta": "¿Cuántas sesiones necesito para ver cambios?",
+            "respuesta": "Los primeros cambios en tonicidad y textura suelen apreciarse a partir de la tercera sesión, completando un plan de 6 a 8 sesiones."
+          },
+          {
+            "pregunta": "¿Requiere algún cuidado posterior?",
+            "respuesta": "Solo hidratarse bien y mantener actividad física habitual. No requiere fajas ni reposo."
+          }
+        ]
       },
       {
         "id": "salud-capilar",
+        "slug": "mesoterapia-y-salud-capilar",
         "nombre": "Mesoterapia y Salud Capilar",
         "categoria": "Capilar",
         "duracion": "40 min",
+        "sesiones": "4 a 6 sesiones mensuales",
+        "recuperacion": "Inmediata",
         "descripcion": "Diagnóstico tricoscópico digital y bioestimulación folicular para frenar la caída del cabello.",
-        "imagen": "/images/treatment-capilar.jpg"
+        "descripcionCompleta": "Todo plan comienza con una tricoscopía digital de alta definición para identificar la causa exacta de la caída o el afinamiento capilar. Combinamos mesoterapia médica de precisión, péptidos biomiméticos y bioestimulación folicular para fortalecer el bulbo y recuperar densidad.",
+        "idealPara": "Mujeres y hombres con caída estacional persistente, pérdida de densidad o alopecia androgenética en etapas iniciales o moderadas.",
+        "beneficios": [
+          "Diagnóstico médico con seguimiento fotográfico tricoscópico",
+          "Disminuye la caída activa y engrosa la fibra capilar",
+          "Fórmulas magistrales personalizadas según tu cuero cabelludo",
+          "Procedimiento rápido, tolerable y sin tiempo de recuperación"
+        ],
+        "imagen": "/images/treatment-capilar.jpg",
+        "preguntas": [
+          {
+            "pregunta": "¿Cómo es la primera consulta capilar?",
+            "respuesta": "Realizamos una historia clínica completa y una tricoscopía digital indolora para medir densidad y grosor del folículo antes de definir el tratamiento."
+          },
+          {
+            "pregunta": "¿Puedo lavarme el pelo el mismo día?",
+            "respuesta": "Recomendamos esperar entre 6 y 8 horas después de la sesión para que los activos penetren de manera óptima."
+          }
+        ]
       },
       {
         "id": "depilacion-laser",
+        "slug": "depilacion-laser-medica-trilaser",
         "nombre": "Depilación Láser Médica Triláser",
         "categoria": "Aparatología",
         "duracion": "30 min",
+        "sesiones": "6 a 8 sesiones mensuales",
+        "recuperacion": "Inmediata",
         "descripcion": "Láser médico refrigerado de tres longitudes de onda apto para todo tipo de piel durante todo el año.",
-        "imagen": "/images/treatment-body.jpg"
+        "descripcionCompleta": "Plataforma láser médica calibrada que combina longitudes de onda Alexandrita, Diodo y Nd:YAG en simultáneo con cabezal de enfriamiento continuo. Permite tratar todo tipo de fototipos —incluso pieles bronceadas— con máxima seguridad dermatológica y confort.",
+        "idealPara": "Quienes buscan una solución definitiva, confortable y supervisada por equipo médico, incluyendo pieles sensibles o con foliculitis.",
+        "beneficios": [
+          "Cabezal refrigerado para sesiones prácticamente indoloras",
+          "Apta para fototipos claros, intermedios y oscuros todo el año",
+          "Mejora notablemente foliculitis, vellos encarnados e irritación",
+          "Evaluación dermatológica previa de piel y lunares"
+        ],
+        "imagen": "/images/treatment-body.jpg",
+        "preguntas": [
+          {
+            "pregunta": "¿Cómo debo ir preparada a la sesión de láser?",
+            "respuesta": "Con la zona rasurada con maquinita entre 12 y 24 horas antes, sin cremas, perfumes ni desodorante el día del turno."
+          },
+          {
+            "pregunta": "¿Se puede hacer depilación láser en verano?",
+            "respuesta": "Sí, nuestra tecnología Triláser permite continuar el tratamiento en verano evitando exposición solar directa 48 horas antes y después."
+          }
+        ]
+      }
+    ]
+  },
+  "zonas": {
+    "kicker": "Zonas de Atención",
+    "titulo": "Atendemos pacientes de todo Palermo y zona norte de CABA",
+    "subtitulo": "Nuestra clínica sobre Av. Cerviño 3840 tiene acceso rápido desde los principales barrios de CABA y Vicente López.",
+    "tituloPagina": "Zonas de Atención — Medicina Estética en Palermo y alrededores",
+    "subtituloPagina": "Conocé los barrios desde los cuales nos visitan a diario, tiempos estimados de llegada, accesos y tratamientos disponibles.",
+    "items": [
+      {
+        "slug": "palermo",
+        "nombre": "Palermo",
+        "tipo": "Sede principal · Palermo Botánico",
+        "tiempoViaje": "Sede en el barrio",
+        "descripcionCorta": "Consultorios sobre Av. Cerviño 3840, a 2 cuadras del Jardín Botánico y Av. Santa Fe.",
+        "descripcionSeo": "Nuestra clínica principal está ubicada en el corazón de Palermo Botánico (Av. Cerviño 3840, Piso 4), con acceso inmediato desde Palermo Chico, Palermo Soho, Palermo Hollywood y Plaza Italia.",
+        "accesos": [
+          "A 2 cuadras del Jardín Botánico y Subte Línea D (Estación Scalabrini Ortiz / Plaza Italia)",
+          "Estacionamiento privado cubierto a 50 metros sobre Av. Cerviño",
+          "Múltiples líneas de colectivo por Av. Santa Fe y Av. del Libertador"
+        ],
+        "serviciosDestacados": ["bioestimuladores-de-colageno", "armonizacion-facial-natural", "depilacion-laser-medica-trilaser"],
+        "preguntas": [
+          {
+            "pregunta": "¿Hay estacionamiento cerca de la clínica en Palermo?",
+            "respuesta": "Sí, contamos con estacionamiento cubierto a solo 50 metros sobre Av. Cerviño y acceso cómodo desde Av. del Libertador."
+          },
+          {
+            "pregunta": "¿Puedo sacar turno para el mismo día o la misma semana en Palermo?",
+            "respuesta": "Sí, desde nuestro turnero online podés ver los horarios libres actualizados de lunes a sábados y reservar en menos de un minuto."
+          }
+        ]
+      },
+      {
+        "slug": "recoleta",
+        "nombre": "Recoleta",
+        "tipo": "A 7 minutos de la sede",
+        "tiempoViaje": "7 a 10 min en auto",
+        "descripcionCorta": "Acceso directo por Av. del Libertador o Av. Las Heras para pacientes de Recoleta y Barrio Norte.",
+        "descripcionSeo": "Recibimos diariamente a pacientes de Recoleta y Barrio Norte que buscan medicina estética conservadora, privacidad y atención 100% médica a pocos minutos por Av. Las Heras o Av. del Libertador.",
+        "accesos": [
+          "Conexión directa de 7 minutos por Av. del Libertador o Av. Las Heras",
+          "Subte Línea D desde Pueyrredón o Agüero hasta Scalabrini Ortiz",
+          "Horarios extendidos hasta las 20:00 hs ideales para salir de la oficina"
+        ],
+        "serviciosDestacados": ["bioestimuladores-de-colageno", "bio-lifting-periocular", "armonizacion-facial-natural"],
+        "preguntas": [
+          {
+            "pregunta": "¿Qué tan cerca queda ELÉA desde Recoleta?",
+            "respuesta": "Estamos a menos de 10 minutos por Av. Las Heras o Av. del Libertador, justo pasando Av. Coronel Díaz hacia Palermo Botánico."
+          }
+        ]
+      },
+      {
+        "slug": "belgrano",
+        "nombre": "Belgrano",
+        "tipo": "A 12 minutos de la sede",
+        "tiempoViaje": "12 a 15 min por Av. del Libertador / Subte D",
+        "descripcionCorta": "Llegada rápida desde Belgrano R, Bajo Belgrano y Barrancas por Av. del Libertador o Subte D.",
+        "descripcionSeo": "Pacientes de Belgrano, Belgrano R y Bajo Belgrano eligen ELÉA por el respaldo dermatológico, equipamiento láser certificado ANMAT y la conexión directa por Subte D o Av. del Libertador.",
+        "accesos": [
+          "10 minutos en Subte Línea D desde Juramento / José Hernández hasta Plaza Italia",
+          "Acceso fluido en auto por Av. del Libertador o Av. Figueroa Alcorta",
+          "Turnos disponibles los sábados por la mañana para mayor comodidad"
+        ],
+        "serviciosDestacados": ["mesoterapia-y-salud-capilar", "remodelacion-corporal-no-invasiva", "depilacion-laser-medica-trilaser"],
+        "preguntas": [
+          {
+            "pregunta": "¿Atienden los sábados para quienes vienen desde Belgrano?",
+            "respuesta": "Sí, abrimos los sábados de 9:00 a 14:00 hs con turnos programados online."
+          }
+        ]
+      },
+      {
+        "slug": "las-canitas",
+        "nombre": "Las Cañitas",
+        "tipo": "A 5 minutos de la sede",
+        "tiempoViaje": "5 min en auto / 12 min caminando",
+        "descripcionCorta": "A pocas cuadras de Av. Luis María Campos y el Hipódromo, ideal para consultas express.",
+        "descripcionSeo": "Si vivís o trabajás en Las Cañitas, nuestra sede de Palermo Botánico está a solo 5 minutos por Av. del Libertador o Av. Luis María Campos, con turnos puntuales para volver a tu rutina en el acto.",
+        "accesos": [
+          "5 minutos en auto por Av. del Libertador o Av. Santa Fe",
+          "A distancia caminable desde Av. Luis María Campos y Báez",
+          "Protocolos ambulatorios de 30 a 45 minutos sin tiempo de reposo"
+        ],
+        "serviciosDestacados": ["depilacion-laser-medica-trilaser", "bio-lifting-periocular", "remodelacion-corporal-no-invasiva"],
+        "preguntas": [
+          {
+            "pregunta": "¿Puedo hacerme una sesión en horario de almuerzo si estoy en Las Cañitas?",
+            "respuesta": "Sí, contamos con turnos de mediodía y sesiones de 30 a 45 minutos con retorno inmediato a tus actividades."
+          }
+        ]
+      },
+      {
+        "slug": "colegiales",
+        "nombre": "Colegiales",
+        "tipo": "A 10 minutos de la sede",
+        "tiempoViaje": "10 a 12 min por Av. Santa Fe / Cabildo",
+        "descripcionCorta": "Conexión directa desde Colegiales y Chacarita hacia nuestra clínica en Palermo Botánico.",
+        "descripcionSeo": "Atendemos pacientes de Colegiales que buscan tratamientos médicos faciales, salud capilar y depilación láser certificada con turnos online simples y sin demoras.",
+        "accesos": [
+          "10 minutos en auto bajando por Av. Álvarez Thomas / Av. Santa Fe",
+          "Conexión rápida con Metrobús Santa Fe y Subte Línea D",
+          "Estacionamiento a media cuadra de la clínica"
+        ],
+        "serviciosDestacados": ["mesoterapia-y-salud-capilar", "bioestimuladores-de-colageno", "depilacion-laser-medica-trilaser"],
+        "preguntas": [
+          {
+            "pregunta": "¿Necesito consulta previa si vengo desde Colegiales?",
+            "respuesta": "Sí, podés reservar directamente tu turno de evaluación o el tratamiento que te interesa desde el turnero online y evaluamos todo en la misma visita."
+          }
+        ]
+      },
+      {
+        "slug": "vicente-lopez",
+        "nombre": "Vicente López",
+        "tipo": "Zona Norte · Acceso rápido",
+        "tiempoViaje": "18 a 22 min por Av. del Libertador",
+        "descripcionCorta": "Acceso directo desde Vicente López, Olivos y Núñez por Av. del Libertador hasta Palermo.",
+        "descripcionSeo": "Muchos de nuestros pacientes de Vicente López y Olivos eligen ELÉA por su acceso directo por Av. del Libertador, estacionamiento a 50 metros y protocolos médicos de alta durabilidad con menos visitas anuales.",
+        "accesos": [
+          "Acceso directo por Av. del Libertador sin ingresar al microcentro",
+          "Estacionamiento cubierto a 50 metros de la clínica",
+          "Agenda organizada para combinar evaluación y procedimiento en el mismo día"
+        ],
+        "serviciosDestacados": ["bioestimuladores-de-colageno", "armonizacion-facial-natural", "remodelacion-corporal-no-invasiva"],
+        "preguntas": [
+          {
+            "pregunta": "¿Puedo hacer evaluación y tratamiento el mismo día si vengo desde Zona Norte?",
+            "respuesta": "Sí, indicándolo en el turnero online reservamos el bloque completo para optimizar tu traslado desde Vicente López u Olivos."
+          }
+        ]
       }
     ]
   },
@@ -228,8 +534,8 @@
   "cierre": {
     "kicker": "Turnos con Evaluación Médica",
     "titulo": "¿Lista para agendar tu primera consulta?",
-    "bajada": "Escribinos por WhatsApp y coordinamos el día y horario que mejor se adapte a tu agenda.",
-    "ctaTexto": "Pedí tu turno por WhatsApp"
+    "bajada": "Reservá tu día y horario directo en el turnero online o escribinos por WhatsApp si tenés dudas.",
+    "ctaTexto": "Consultar por WhatsApp"
   },
   "legal": {
     "aviso": "Todos los procedimientos requieren evaluación médica previa. Resultados sujetos a cada paciente."

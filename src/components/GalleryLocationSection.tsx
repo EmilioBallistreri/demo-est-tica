@@ -1,6 +1,7 @@
 import React from 'react';
-import { Clock, ExternalLink, MapPin, Navigation } from 'lucide-react';
+import { ArrowRight, Clock, ExternalLink, MapPin, Navigation } from 'lucide-react';
 import { cliente } from '../config/applyClientConfig';
+import { Link } from '../lib/router';
 
 export const GalleryLocationSection: React.FC = () => {
   const fotos = cliente.galeria.fotos.slice(0, 6);
@@ -11,7 +12,7 @@ export const GalleryLocationSection: React.FC = () => {
       className="border-b border-[var(--color-border)] bg-[var(--color-surface)] py-14 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Brief Gallery (max 4-6 optimized photos) */}
+        {/* Brief Gallery */}
         <div>
           <p className="kicker">{cliente.galeria.kicker}</p>
           <h2 className="mt-2 font-serif text-3xl font-semibold text-[var(--color-text)] sm:text-4xl">
@@ -42,7 +43,7 @@ export const GalleryLocationSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Location, Map, Hours & Service Areas */}
+        {/* Location, Map, Hours & Clickable SEO Zones */}
         <div className="mt-14 grid gap-6 lg:grid-cols-12">
           <div className="flex flex-col justify-between rounded-3xl border border-[var(--color-border)] bg-[var(--color-card)] p-6 sm:p-8 lg:col-span-5">
             <div>
@@ -79,26 +80,36 @@ export const GalleryLocationSection: React.FC = () => {
                 </div>
               </div>
 
-              {/* Service Areas / Barrios */}
+              {/* Service Areas / Barrios linking to dedicated SEO pages */}
               <div className="mt-6 border-t border-[var(--color-border)] pt-5">
-                <p className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[var(--color-text)] uppercase">
-                  <Navigation className="h-3.5 w-3.5 text-[var(--color-accent-hover)]" />
-                  Zonas de atención frecuentes
-                </p>
+                <div className="flex items-center justify-between gap-2">
+                  <p className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[var(--color-text)] uppercase">
+                    <Navigation className="h-3.5 w-3.5 text-[var(--color-accent-hover)]" />
+                    Zonas de atención
+                  </p>
+                  <Link
+                    to="/zonas"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-accent-hover)] hover:text-[var(--color-text)]"
+                  >
+                    Ver todas
+                    <ArrowRight className="h-3 w-3" />
+                  </Link>
+                </div>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  {cliente.ubicacion.zonasAtencion.map((zona) => (
-                    <span
-                      key={zona}
-                      className="rounded-full border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-1 text-xs font-medium text-[var(--color-text-muted)]"
+                  {cliente.zonas.items.map((zona) => (
+                    <Link
+                      key={zona.slug}
+                      to={`/zonas/${zona.slug}`}
+                      className="rounded-full border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-1.5 text-xs font-medium text-[var(--color-text)] transition-colors hover:border-[var(--color-primary)] hover:bg-[var(--color-primary)] hover:text-white"
                     >
-                      {zona}
-                    </span>
+                      {zona.nombre}
+                    </Link>
                   ))}
                 </div>
               </div>
             </div>
 
-            <div className="mt-7">
+            <div className="mt-7 flex flex-col gap-2.5">
               <a
                 href={cliente.contacto.googleMapsUrl}
                 target="_blank"
@@ -108,6 +119,13 @@ export const GalleryLocationSection: React.FC = () => {
                 Cómo llegar en Google Maps
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
+              <Link
+                to="/zonas"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-bg)] px-5 py-3 text-xs font-semibold text-[var(--color-text)] transition-colors hover:border-[var(--color-primary)]"
+              >
+                Explorar página de zonas y accesos
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
           </div>
 

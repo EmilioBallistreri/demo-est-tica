@@ -1,12 +1,17 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowRight, Clock, MessageCircle } from 'lucide-react';
+import { ArrowRight, Calendar, Clock, MessageCircle } from 'lucide-react';
 import { buildWhatsAppUrl, cliente } from '../config/applyClientConfig';
+import { Link } from '../lib/router';
 
 interface ServicesSectionProps {
-  onSelectService: (serviceName: string) => void;
+  onOpenBooking: (serviceName: string) => void;
+  showPageLink?: boolean;
 }
 
-export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectService }) => {
+export const ServicesSection: React.FC<ServicesSectionProps> = ({
+  onOpenBooking,
+  showPageLink = true,
+}) => {
   const categories = useMemo(() => {
     const unique = Array.from(new Set(cliente.servicios.items.map((item) => item.categoria)));
     return unique.length > 1 ? ['Todos', ...unique] : [];
@@ -19,13 +24,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
     return cliente.servicios.items.filter((item) => item.categoria === activeCategory);
   }, [activeCategory]);
 
-  const handleBookService = (serviceName: string) => {
-    onSelectService(serviceName);
-    const formEl = document.getElementById('turno-rapido');
-    if (formEl) {
-      formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
+  const isVisita = cliente.agenda.modo === 'visita';
 
   return (
     <section
@@ -67,37 +66,49 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
           )}
         </div>
 
-        {/* Concise Scannable Service Cards */}
+        {/* Scannable Service Cards with direct link to dedicated SEO page & Turnero */}
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {visibleServices.map((service) => (
             <article
               key={service.id}
-              className="flex flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] transition-shadow hover:shadow-md"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] transition-shadow hover:shadow-md"
             >
-              <div className="relative overflow-hidden bg-[var(--color-surface)]">
+              <Link
+                to={`/servicios/${service.slug}`}
+                className="relative block overflow-hidden bg-[var(--color-surface)]"
+              >
                 <img
                   src={service.imagen}
                   alt={service.nombre}
                   loading="lazy"
-                  className="aspect-[16/10] w-full object-cover"
+                  className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <span className="absolute top-3 left-3 rounded-full bg-[var(--color-bg)]/95 px-3 py-1 text-[0.68rem] font-semibold tracking-wider text-[var(--color-text)] uppercase">
                   {service.categoria}
                 </span>
-              </div>
+              </Link>
 
               <div className="flex flex-1 flex-col p-5">
-                <div className="flex items-start justify-between gap-2">
-                  <h3 className="font-serif text-2xl leading-snug font-semibold text-[var(--color-text)]">
-                    {service.nombre}
-                  </h3>
-                </div>
+                <Link
+                  to={`/servicios/${service.slug}`}
+                  className="font-serif text-2xl leading-snug font-semibold text-[var(--color-text)] transition-colors hover:text-[var(--color-accent-hover)]"
+                >
+                  {service.nombre}
+                </Link>
 
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-[var(--color-text-muted)]">
                   {service.descripcion}
                 </p>
 
-                <div className="mt-5 flex items-center justify-between gap-3 border-t border-[var(--color-border)] pt-4">
+                <Link
+                  to={`/servicios/${service.slug}`}
+                  className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-accent-hover)] hover:text-[var(--color-text)]"
+                >
+                  Ver ficha completa y preguntas
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+
+                <div className="mt-4 flex items-center justify-between gap-3 border-t border-[var(--color-border)] pt-4">
                   <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--color-text-muted)]">
                     <Clock className="h-3.5 w-3.5 text-[var(--color-accent-hover)]" />
                     {service.duracion}
@@ -117,11 +128,11 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                     </a>
                     <button
                       type="button"
-                      onClick={() => handleBookService(service.nombre)}
+                      onClick={() => onOpenBooking(service.nombre)}
                       className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[var(--color-primary)] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[var(--color-accent-hover)]"
                     >
-                      Pedí turno
-                      <ArrowRight className="h-3.5 w-3.5" />
+                      <Calendar className="h-3.5 w-3.5" />
+                      {isVisita ? 'Agendar visita' : 'Sacar turno'}
                     </button>
                   </div>
                 </div>
@@ -129,6 +140,18 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
             </article>
           ))}
         </div>
+
+        {showPageLink && (
+          <div className="mt-9 flex justify-center">
+            <Link
+              to="/servicios"
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--color-primary)] bg-[var(--color-card)] px-6 py-3 text-xs font-semibold tracking-[0.12em] text-[var(--color-text)] uppercase transition-colors hover:bg-[var(--color-primary)] hover:text-white"
+            >
+              Ver página completa de servicios
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

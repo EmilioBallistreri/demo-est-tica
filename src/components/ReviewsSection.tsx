@@ -1,8 +1,22 @@
 import React from 'react';
-import { Star, ExternalLink, MessageSquarePlus } from 'lucide-react';
+import { ArrowRight, ExternalLink, Star } from 'lucide-react';
 import { cliente } from '../config/applyClientConfig';
+import { Link } from '../lib/router';
+import { SmartReviewWidget } from './SmartReviewWidget';
 
-export const ReviewsSection: React.FC = () => {
+interface ReviewsSectionProps {
+  showAllReviews?: boolean;
+  hidePageLink?: boolean;
+}
+
+export const ReviewsSection: React.FC<ReviewsSectionProps> = ({
+  showAllReviews = false,
+  hidePageLink = false,
+}) => {
+  const reviewsToShow = showAllReviews
+    ? cliente.resenas.items
+    : cliente.resenas.items.slice(0, 3);
+
   return (
     <section
       id="resenas"
@@ -43,9 +57,9 @@ export const ReviewsSection: React.FC = () => {
           </div>
         </div>
 
-        {/* 3 Highlighted Reviews */}
+        {/* Highlighted Reviews */}
         <div className="mt-8 grid gap-5 md:grid-cols-3">
-          {cliente.resenas.items.slice(0, 3).map((resena) => (
+          {reviewsToShow.map((resena) => (
             <article
               key={resena.id}
               className="flex flex-col justify-between rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-6"
@@ -66,14 +80,24 @@ export const ReviewsSection: React.FC = () => {
 
               <div className="mt-5 border-t border-[var(--color-border)] pt-3.5">
                 <p className="text-sm font-semibold text-[var(--color-text)]">{resena.autor}</p>
-                <p className="text-xs text-[var(--color-text-muted)]">{resena.servicio}</p>
+                <p className="text-xs text-[var(--color-text-muted)]">
+                  {resena.servicio}
+                  {resena.zona ? ` · ${resena.zona}` : ''}
+                </p>
               </div>
             </article>
           ))}
         </div>
 
-        {/* Review Action Buttons */}
-        <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+        {/* Crece Local Smart Review Gate Widget */}
+        {cliente.resenas.filtro.habilitado && (
+          <div className="mt-8">
+            <SmartReviewWidget compact />
+          </div>
+        )}
+
+        {/* Secondary links */}
+        <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <a
             href={cliente.contacto.googleReviewsUrl}
             target="_blank"
@@ -83,15 +107,16 @@ export const ReviewsSection: React.FC = () => {
             {cliente.resenas.ctaVerTodas}
             <ExternalLink className="h-3.5 w-3.5" />
           </a>
-          <a
-            href={cliente.contacto.googleWriteReviewUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-card)] px-5 py-3 text-xs font-semibold tracking-[0.06em] text-[var(--color-text)] transition-colors hover:border-[var(--color-primary)]"
-          >
-            <MessageSquarePlus className="h-4 w-4 text-[var(--color-accent-hover)]" />
-            {cliente.resenas.ctaDejarResena}
-          </a>
+
+          {!hidePageLink && (
+            <Link
+              to="/resenas"
+              className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-[var(--color-text)] underline underline-offset-4 hover:text-[var(--color-accent-hover)]"
+            >
+              Ver página de reseñas y calificar
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          )}
         </div>
       </div>
     </section>
