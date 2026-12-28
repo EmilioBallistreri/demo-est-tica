@@ -58,6 +58,7 @@ export const TurneroModal: React.FC<TurneroModalProps> = ({
           variant="compact"
           initialService={initialService}
           initialZone={initialZone}
+          inModal
         />
       </div>
     </div>

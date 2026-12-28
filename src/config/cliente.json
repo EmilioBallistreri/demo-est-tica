@@ -521,14 +521,6 @@
       { "dias": "Lunes a Viernes", "horas": "9:00 a 20:00 hs" },
       { "dias": "Sábados", "horas": "9:00 a 14:00 hs" },
       { "dias": "Domingos y Feriados", "horas": "Cerrado" }
-    ],
-    "zonasAtencion": [
-      "Palermo",
-      "Recoleta",
-      "Belgrano",
-      "Las Cañitas",
-      "Colegiales",
-      "Vicente López"
     ]
   },
   "cierre": {

@@ -19,6 +19,7 @@ export interface TurneroWidgetProps {
   variant?: 'compact' | 'full';
   initialService?: string;
   initialZone?: string;
+  inModal?: boolean;
   onComplete?: () => void;
 }
 
@@ -120,11 +121,23 @@ function isSimulatedOccupied(dateIso: string, slot: string): boolean {
   return hash % 7 === 0;
 }
 
+function parseDurationMinutes(durationText: string): number {
+  const normalized = durationText.toLowerCase().trim();
+  const match = normalized.match(/(\d+(?:[.,]\d+)?)/);
+  if (!match) return 45;
+  const value = parseFloat(match[1].replace(',', '.'));
+  if (!Number.isFinite(value) || value <= 0) return 45;
+  if (normalized.includes('hora') || /\bhs?\b/.test(normalized)) {
+    return Math.round(value * 60);
+  }
+  return Math.round(value);
+}
+
 function buildGoogleCalendarUrl(booking: ConfirmedBooking): string {
   const [year, month, day] = booking.dateIso.split('-').map(Number);
   const [hour, minute] = booking.time.split(':').map(Number);
   const start = new Date(year, month - 1, day, hour, minute);
-  const durationMinutes = parseInt(booking.duration, 10) || 45;
+  const durationMinutes = parseDurationMinutes(booking.duration);
   const end = new Date(start.getTime() + durationMinutes * 60000);
 
   const fmt = (dt: Date) =>
@@ -161,10 +174,11 @@ export const TurneroWidget: React.FC<TurneroWidgetProps> = ({
   variant = 'compact',
   initialService = '',
   initialZone = '',
+  inModal = false,
   onComplete,
 }) => {
   const isVisita = cliente.agenda.modo === 'visita';
-  const days = useMemo(() => generateUpcomingDays(14), []);
+  const days = useMemo(() => generateUpcomingDays(variant === 'full' ? 14 : 15), [variant]);
   const defaultService =
     initialService || cliente.servicios.items[0]?.nombre || 'Evaluación diagnóstica general';
   const defaultZone = initialZone || cliente.zonas.items[0]?.nombre || cliente.marca.zona;
@@ -217,6 +231,11 @@ export const TurneroWidget: React.FC<TurneroWidgetProps> = ({
       return { time, occupied };
     });
   }, [selectedDay, bookedKeys]);
+
+  const hasAvailableSlots = useMemo(
+    () => slotsForDay.some((slot) => !slot.occupied),
+    [slotsForDay]
+  );
 
   // Auto-select first available slot when day changes
   useEffect(() => {
@@ -298,7 +317,7 @@ export const TurneroWidget: React.FC<TurneroWidgetProps> = ({
 
     return (
       <div className="rounded-3xl border border-[#1F5E3B]/30 bg-[var(--color-card)] p-6 shadow-[0_20px_45px_-28px_rgba(30,27,24,0.22)] sm:p-7">
-        <div className="flex items-start gap-3">
+        <div className={`flex items-start gap-3 ${inModal ? 'pr-10' : ''}`}>
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#1F5E3B]/12 text-[#1F5E3B]">
             <CheckCircle2 className="h-6 w-6" />
           </div>
@@ -589,6 +608,11 @@ export const TurneroWidget: React.FC<TurneroWidgetProps> = ({
                 );
               })}
             </div>
+            {!hasAvailableSlots && (
+              <p className="mt-2.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-xs text-[var(--color-text-muted)]">
+                No quedan horarios libres para este día. Elegí otra fecha disponible arriba.
+              </p>
+            )}
           </div>
         </div>
 
@@ -746,7 +770,7 @@ export const TurneroWidget: React.FC<TurneroWidgetProps> = ({
   // ---------------- COMPACT VARIANT (Hero & Modal) ----------------
   return (
     <div className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-card)] p-5 shadow-[0_20px_45px_-28px_rgba(30,27,24,0.22)] sm:p-6">
-      <div className="flex items-center justify-between gap-2">
+      <div className={`flex items-center justify-between gap-2 ${inModal ? 'pr-11' : ''}`}>
         <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-[var(--color-accent-hover)] uppercase">
           <Calendar className="h-3.5 w-3.5" />
           {isVisita ? 'Agenda de visita' : 'Turnero online'}
@@ -889,14 +913,22 @@ export const TurneroWidget: React.FC<TurneroWidgetProps> = ({
             </div>
           </div>
 
+          {!hasAvailableSlots && (
+            <p className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-xs text-[var(--color-text-muted)]">
+              No quedan horarios libres para este día. Probá otra fecha arriba.
+            </p>
+          )}
+
           <button
             type="button"
             disabled={!selectedTime}
             onClick={() => setStep(2)}
             className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--color-primary)] px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
           >
-            Continuar ({selectedDay?.dayShort} {selectedDay?.dayNum} · {selectedTime} hs)
-            <ArrowRight className="h-4 w-4" />
+            {selectedTime
+              ? `Continuar (${selectedDay?.dayShort} ${selectedDay?.dayNum} · ${selectedTime} hs)`
+              : 'Sin horarios libres este día'}
+            {selectedTime && <ArrowRight className="h-4 w-4" />}
           </button>
 
           <p className="text-center text-[0.72rem] text-[var(--color-text-muted)]">

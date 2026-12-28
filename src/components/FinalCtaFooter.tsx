@@ -102,7 +102,7 @@ export const FinalCtaFooter: React.FC = () => {
                     Todos los servicios
                   </Link>
                 </li>
-                {cliente.servicios.items.slice(0, 5).map((item) => (
+                {cliente.servicios.items.map((item) => (
                   <li key={item.id}>
                     <Link to={`/servicios/${item.slug}`} className="hover:text-white">
                       {item.nombre}

@@ -24,7 +24,15 @@ export const ZoneDetailPage: React.FC<ZoneDetailPageProps> = ({ slug, onOpenBook
   const isVisita = cliente.agenda.modo === 'visita';
 
   useEffect(() => {
-    if (!zona) return;
+    if (!zona) {
+      applyRouteSeo({
+        title: `Zona no encontrada | ${cliente.marca.nombre}`,
+        description: `Conocé todas las zonas de atención de ${cliente.marca.nombre}.`,
+        path: `/zonas/${slug}`,
+        robots: 'noindex, follow',
+      });
+      return;
+    }
     const baseUrl = cliente.seo.url.replace(/\/$/, '');
     applyRouteSeo({
       title: `${cliente.marca.rubro} en ${zona.nombre} | ${cliente.marca.nombre}`,
@@ -58,7 +66,7 @@ export const ZoneDetailPage: React.FC<ZoneDetailPageProps> = ({ slug, onOpenBook
           : []),
       ],
     });
-  }, [zona]);
+  }, [zona, slug]);
 
   if (!zona) {
     return (
@@ -124,7 +132,7 @@ export const ZoneDetailPage: React.FC<ZoneDetailPageProps> = ({ slug, onOpenBook
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-border)] pb-4">
                   <p className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[var(--color-accent-hover)] uppercase">
                     <Navigation className="h-4 w-4" />
-                    Cómo llegar desde {zona.nombre}
+                    {isVisita ? `Cobertura en ${zona.nombre}` : `Cómo llegar desde ${zona.nombre}`}
                   </p>
                   <span className="rounded-full bg-[var(--color-surface)] px-3 py-1 text-xs font-semibold text-[var(--color-text)]">
                     {zona.tiempoViaje}
@@ -147,7 +155,10 @@ export const ZoneDetailPage: React.FC<ZoneDetailPageProps> = ({ slug, onOpenBook
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <Clock className="h-3.5 w-3.5 text-[var(--color-accent-hover)]" />
-                    Lun a Vie 9:00–20:00 · Sáb 9:00–14:00
+                    {cliente.ubicacion.horarios
+                      .filter((h) => h.horas.toLowerCase() !== 'cerrado')
+                      .map((h) => `${h.dias} ${h.horas}`)
+                      .join(' · ')}
                   </span>
                 </div>
               </div>
@@ -157,7 +168,7 @@ export const ZoneDetailPage: React.FC<ZoneDetailPageProps> = ({ slug, onOpenBook
                 <div className="mt-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-6">
                   <h2 className="flex items-center gap-2 font-serif text-2xl font-semibold text-[var(--color-text)]">
                     <HelpCircle className="h-5 w-5 text-[var(--color-accent-hover)]" />
-                    Preguntas frecuentes de pacientes de {zona.nombre}
+                    Preguntas frecuentes en {zona.nombre}
                   </h2>
                   <div className="mt-4 divide-y divide-[var(--color-border)]">
                     {zona.preguntas.map((faq) => (

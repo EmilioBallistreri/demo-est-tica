@@ -3,6 +3,7 @@ import { Navbar } from './components/Navbar';
 import { FinalCtaFooter } from './components/FinalCtaFooter';
 import { WhatsAppFloat } from './components/WhatsAppFloat';
 import { TurneroModal } from './components/TurneroModal';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { RouterProvider, useRouter } from './lib/router';
 import { HomePage } from './pages/HomePage';
 import { ServicesPage } from './pages/ServicesPage';
@@ -11,6 +12,15 @@ import { ZonesPage } from './pages/ZonesPage';
 import { ZoneDetailPage } from './pages/ZoneDetailPage';
 import { TurnosPage } from './pages/TurnosPage';
 import { ReviewsPage } from './pages/ReviewsPage';
+import { NotFoundPage } from './pages/NotFoundPage';
+
+function safeDecode(value: string): string {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
 
 function AppShell() {
   const { pathname } = useRouter();
@@ -27,7 +37,7 @@ function AppShell() {
 
   const renderPage = () => {
     if (pathname === '/' || pathname === '') {
-      return <HomePage selectedService={bookingModal.service || ''} onOpenBooking={openBooking} />;
+      return <HomePage selectedService="" onOpenBooking={openBooking} />;
     }
 
     if (pathname === '/servicios') {
@@ -35,7 +45,7 @@ function AppShell() {
     }
 
     if (pathname.startsWith('/servicios/')) {
-      const slug = decodeURIComponent(pathname.slice('/servicios/'.length));
+      const slug = safeDecode(pathname.slice('/servicios/'.length));
       return <ServiceDetailPage slug={slug} onOpenBooking={(service) => openBooking(service)} />;
     }
 
@@ -44,7 +54,7 @@ function AppShell() {
     }
 
     if (pathname.startsWith('/zonas/')) {
-      const slug = decodeURIComponent(pathname.slice('/zonas/'.length));
+      const slug = safeDecode(pathname.slice('/zonas/'.length));
       return <ZoneDetailPage slug={slug} onOpenBooking={openBooking} />;
     }
 
@@ -56,7 +66,7 @@ function AppShell() {
       return <ReviewsPage />;
     }
 
-    return <HomePage selectedService="" onOpenBooking={openBooking} />;
+    return <NotFoundPage pathname={pathname} />;
   };
 
   return (
@@ -81,9 +91,11 @@ function AppShell() {
 
 export function App() {
   return (
-    <RouterProvider>
-      <AppShell />
-    </RouterProvider>
+    <ErrorBoundary>
+      <RouterProvider>
+        <AppShell />
+      </RouterProvider>
+    </ErrorBoundary>
   );
 }
 

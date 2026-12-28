@@ -42,7 +42,13 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       return;
     }
 
-    const url = new URL(to, window.location.origin);
+    let url: URL;
+    try {
+      url = new URL(to, window.location.origin);
+    } catch {
+      return;
+    }
+
     const nextPathname = normalizePathname(url.pathname);
     const nextSearch = url.search;
     const nextHash = url.hash;
@@ -70,7 +76,7 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         }
       }, 60);
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
     }
   }, []);
 

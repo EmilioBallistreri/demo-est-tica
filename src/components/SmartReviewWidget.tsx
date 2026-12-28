@@ -68,7 +68,8 @@ export const SmartReviewWidget: React.FC<SmartReviewWidgetProps> = ({ compact = 
     };
 
     try {
-      const existing = JSON.parse(localStorage.getItem(FEEDBACK_STORAGE_KEY) || '[]');
+      const parsed = JSON.parse(localStorage.getItem(FEEDBACK_STORAGE_KEY) || '[]');
+      const existing = Array.isArray(parsed) ? parsed : [];
       localStorage.setItem(FEEDBACK_STORAGE_KEY, JSON.stringify([payload, ...existing]));
     } catch {
       // Ignore storage errors
@@ -309,7 +310,7 @@ export const SmartReviewWidget: React.FC<SmartReviewWidgetProps> = ({ compact = 
             Mensaje privado recibido · #{internalTicket}
           </p>
           <h4 className="mt-1 font-serif text-2xl font-semibold text-[var(--color-text)]">
-            Gracias por contarnos, {authorName.split(' ')[0] || 'gracias'}
+            Gracias por contarnos{authorName.trim() ? `, ${authorName.trim().split(' ')[0]}` : ''}
           </h4>
           <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
             {filtro.mensajeConfirmacionInterna}

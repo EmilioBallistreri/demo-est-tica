@@ -9,6 +9,13 @@ export function buildWhatsAppUrl(message?: string): string {
   return `https://wa.me/${cleanPhone}?text=${text}`;
 }
 
+function toAbsoluteUrl(pathOrUrl: string, baseUrl: string): string {
+  if (!pathOrUrl) return baseUrl;
+  if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
+  const normalizedPath = pathOrUrl.startsWith('/') ? pathOrUrl : `/${pathOrUrl}`;
+  return `${baseUrl}${normalizedPath}`;
+}
+
 export function applyClientThemeAndSeo(): void {
   const root = document.documentElement;
   const p = cliente.paleta;
@@ -37,7 +44,18 @@ export interface RouteSeoOptions {
   description: string;
   path: string;
   ogImage?: string;
+  robots?: string;
   extraSchema?: Record<string, unknown>[];
+}
+
+function upsertMeta(attrName: 'name' | 'property', attrValue: string, content: string): void {
+  let el = document.querySelector<HTMLMetaElement>(`meta[${attrName}="${attrValue}"]`);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attrName, attrValue);
+    document.head.appendChild(el);
+  }
+  el.content = content;
 }
 
 export function applyRouteSeo({
@@ -45,30 +63,25 @@ export function applyRouteSeo({
   description,
   path,
   ogImage,
+  robots = 'index, follow',
   extraSchema = [],
 }: RouteSeoOptions): void {
   document.title = title;
 
   const baseUrl = cliente.seo.url.replace(/\/$/, '');
   const canonicalUrl = path === '/' ? `${baseUrl}/` : `${baseUrl}${path}`;
+  const absoluteOgImage = toAbsoluteUrl(ogImage || cliente.seo.ogImage, baseUrl);
 
-  const setMeta = (selector: string, content: string) => {
-    const el = document.querySelector<HTMLMetaElement>(selector);
-    if (el) el.content = content;
-  };
-
-  setMeta('meta[name="description"]', description);
-  setMeta('meta[property="og:title"]', title);
-  setMeta('meta[property="og:description"]', description);
-  setMeta('meta[property="og:image"]', ogImage || cliente.seo.ogImage);
-
-  let ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
-  if (!ogUrl) {
-    ogUrl = document.createElement('meta');
-    ogUrl.setAttribute('property', 'og:url');
-    document.head.appendChild(ogUrl);
-  }
-  ogUrl.content = canonicalUrl;
+  upsertMeta('name', 'description', description);
+  upsertMeta('name', 'robots', robots);
+  upsertMeta('property', 'og:title', title);
+  upsertMeta('property', 'og:description', description);
+  upsertMeta('property', 'og:image', absoluteOgImage);
+  upsertMeta('property', 'og:url', canonicalUrl);
+  upsertMeta('name', 'twitter:card', 'summary_large_image');
+  upsertMeta('name', 'twitter:title', title);
+  upsertMeta('name', 'twitter:description', description);
+  upsertMeta('name', 'twitter:image', absoluteOgImage);
 
   let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
   if (!canonical) {
@@ -88,7 +101,7 @@ export function applyRouteSeo({
       url: baseUrl,
       telephone: cliente.contacto.whatsappDisplay,
       email: cliente.contacto.email,
-      image: cliente.seo.ogImage,
+      image: toAbsoluteUrl(cliente.seo.ogImage, baseUrl),
       priceRange: cliente.seo.priceRange,
       address: {
         '@type': 'PostalAddress',

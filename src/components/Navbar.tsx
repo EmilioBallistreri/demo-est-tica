@@ -99,14 +99,27 @@ export const Navbar: React.FC<NavbarProps> = ({ mobileOpen, onMobileOpenChange }
 
         {/* Mobile menu button */}
         <div className="flex items-center gap-2 lg:hidden">
-          <Link
-            to="/turnos"
-            onClick={() => onMobileOpenChange(false)}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-primary)] px-3.5 py-2 text-[0.7rem] font-semibold tracking-[0.08em] text-white uppercase"
-          >
-            <Calendar className="h-3.5 w-3.5" />
-            {cliente.agenda.ctaBoton}
-          </Link>
+          {isExternalCta ? (
+            <a
+              href={ctaHref}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => onMobileOpenChange(false)}
+              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-primary)] px-3.5 py-2 text-[0.7rem] font-semibold tracking-[0.08em] text-white uppercase"
+            >
+              <Calendar className="h-3.5 w-3.5" />
+              {cliente.agenda.ctaBoton}
+            </a>
+          ) : (
+            <Link
+              to="/turnos"
+              onClick={() => onMobileOpenChange(false)}
+              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-primary)] px-3.5 py-2 text-[0.7rem] font-semibold tracking-[0.08em] text-white uppercase"
+            >
+              <Calendar className="h-3.5 w-3.5" />
+              {cliente.agenda.ctaBoton}
+            </Link>
+          )}
           <button
             type="button"
             aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
@@ -146,14 +159,27 @@ export const Navbar: React.FC<NavbarProps> = ({ mobileOpen, onMobileOpenChange }
             })}
           </div>
           <div className="mt-4 border-t border-[var(--color-border)] pt-4">
-            <Link
-              to="/turnos"
-              onClick={() => onMobileOpenChange(false)}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--color-primary)] px-5 py-3.5 text-xs font-semibold tracking-[0.14em] text-white uppercase"
-            >
-              <Calendar className="h-4 w-4" />
-              {cliente.agenda.ctaBoton}
-            </Link>
+            {isExternalCta ? (
+              <a
+                href={ctaHref}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => onMobileOpenChange(false)}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--color-primary)] px-5 py-3.5 text-xs font-semibold tracking-[0.14em] text-white uppercase"
+              >
+                <Calendar className="h-4 w-4" />
+                {cliente.agenda.ctaBoton}
+              </a>
+            ) : (
+              <Link
+                to="/turnos"
+                onClick={() => onMobileOpenChange(false)}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--color-primary)] px-5 py-3.5 text-xs font-semibold tracking-[0.14em] text-white uppercase"
+              >
+                <Calendar className="h-4 w-4" />
+                {cliente.agenda.ctaBoton}
+              </Link>
+            )}
           </div>
         </div>
       )}

@@ -185,7 +185,6 @@ export interface ClienteConfig {
       dias: string;
       horas: string;
     }[];
-    zonasAtencion: string[];
   };
   cierre: {
     kicker: string;

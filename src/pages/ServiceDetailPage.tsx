@@ -24,7 +24,15 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ slug, onOp
   const service = cliente.servicios.items.find((item) => item.slug === slug);
 
   useEffect(() => {
-    if (!service) return;
+    if (!service) {
+      applyRouteSeo({
+        title: `Servicio no encontrado | ${cliente.marca.nombre}`,
+        description: `Explorá todos los tratamientos disponibles en ${cliente.marca.nombre}.`,
+        path: `/servicios/${slug}`,
+        robots: 'noindex, follow',
+      });
+      return;
+    }
     const baseUrl = cliente.seo.url.replace(/\/$/, '');
     applyRouteSeo({
       title: `${service.nombre} en ${cliente.marca.zona} | ${cliente.marca.nombre}`,
@@ -67,7 +75,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ slug, onOp
           : []),
       ],
     });
-  }, [service]);
+  }, [service, slug]);
 
   if (!service) {
     return (
@@ -90,6 +98,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ slug, onOp
   }
 
   const related = cliente.servicios.items.filter((item) => item.slug !== service.slug).slice(0, 3);
+  const isVisita = cliente.agenda.modo === 'visita';
 
   return (
     <div className="bg-[var(--color-bg)]">
@@ -303,7 +312,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ slug, onOp
                     className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[var(--color-primary)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[var(--color-accent-hover)]"
                   >
                     <Calendar className="h-3.5 w-3.5" />
-                    Turno
+                    {isVisita ? 'Visitar' : 'Turno'}
                   </button>
                 </div>
               </article>
